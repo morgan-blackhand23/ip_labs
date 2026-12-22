@@ -1,0 +1,567 @@
+/* ==========================================================
+   Практична робота 2 — верстка макету "Home" (Landing Page UI Kit)
+   Автор: Алімов Максим, ТК-41. Класи мають префікс am-
+   Значення кольорів, шрифтів і відступів взяті з панелі Properties у Figma
+   ========================================================== */
+
+/* ---------- Скидання стилів ---------- */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ---------- Змінні (Color styles з макету) ---------- */
+:root {
+    --text: #2d2d2d;        /* Text color */
+    --gray: #d8d8d8;        /* Gray */
+    --blue: #3366ff;        /* Blue */
+    --yellow: #f8d57e;      /* Yellow */
+    --light-purple: #ece7fb;/* Light purple */
+    --off-white: #fcfaf5;   /* Off white */
+    --hero-bg: #f7f5fd;
+    --video-bg: #f2faf8;
+    --input-border: #d0d0d0;
+    --radius: 10px;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    font-size: 18px;          /* Body Text 18px - Regular */
+    line-height: 32px;
+    color: var(--text);
+    background: #fff;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+ul {
+    list-style: none;
+}
+
+.am-container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 100px;
+}
+
+/* ---------- Типографіка ---------- */
+.am-title {                     /* Headline 80px - SemiBold · 80/90 */
+    font-size: 80px;
+    line-height: 90px;
+    font-weight: 600;
+}
+
+.am-subtitle {
+    opacity: .5;
+}
+
+.am-subtitle--light {
+    opacity: .4;
+}
+
+/* ---------- Кнопки (Primary / Secondary CTA) ---------- */
+.am-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    border: none;
+    border-radius: var(--radius);
+    font-family: inherit;
+    font-size: 18px;
+    line-height: 32px;
+    cursor: pointer;
+    transition: filter .2s ease, transform .2s ease;
+}
+
+.am-btn:hover {
+    filter: brightness(.92);
+    transform: translateY(-2px);
+}
+
+.am-btn--yellow {               /* 203 × 64 */
+    width: 203px;
+    height: 64px;
+    background: var(--yellow);
+    color: var(--text);
+}
+
+.am-btn--small-text {
+    font-size: 16px;
+    line-height: 24px;
+}
+
+.am-btn--blue {                 /* 153 × 54 / 116 × 54 */
+    height: 54px;
+    padding: 0 50px;
+    background: var(--blue);
+    color: #fff;
+}
+
+/* ==================== Top Bar ==================== */
+.am-header__inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 100px;
+}
+
+.am-header__nav {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.am-header__link:hover {
+    color: var(--blue);
+}
+
+/* ==================== Hero ==================== */
+.am-hero {
+    background: var(--hero-bg);
+}
+
+.am-hero__inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding-top: 70px;
+    padding-bottom: 70px;
+}
+
+.am-hero__content {             /* Auto layout: vertical, gap 41 */
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 41px;
+    width: 466px;
+}
+
+.am-hero__text {                /* Auto layout: vertical, gap 30 */
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.am-hero__text .am-title {
+    max-width: 424px;
+}
+
+.am-hero__image {
+    width: 500px;
+    height: 460px;
+    object-fit: cover;
+    border-radius: var(--radius);
+}
+
+/* ==================== Video ==================== */
+.am-video {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 70px 20px;
+    background: var(--video-bg);
+}
+
+.am-video__frame {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 765px;
+    height: 460px;
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+
+.am-video__frame::after {       /* Linear gradient overlay #2d2d2d 90% → 50% */
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(45, 45, 45, .9) 0%, rgba(45, 45, 45, .5) 100%);
+}
+
+.am-video__cover {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.am-video__play {
+    position: relative;
+    z-index: 1;
+    margin-left: 8px;
+    transform: rotate(90deg);   /* у Figma полігон повернуто на 90° */
+    transition: transform .2s ease;
+}
+
+.am-video__frame:hover .am-video__play {
+    transform: rotate(90deg) scale(1.15);
+}
+
+/* ==================== Logos ==================== */
+.am-logos {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 200px;
+}
+
+.am-logos__list {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 935px;
+}
+
+/* ==================== Features ==================== */
+.am-features {
+    display: flex;
+    justify-content: center;
+    padding: 116px 20px;
+}
+
+.am-features__list {            /* Auto layout: horizontal, gap 60 */
+    display: flex;
+    gap: 60px;
+}
+
+.am-feature {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 230px;
+    text-align: center;
+}
+
+.am-feature__title {            /* Secondary Body Text Title 18px - SemiBold */
+    margin-top: 40px;
+    font-size: 18px;
+    line-height: 32px;
+    font-weight: 600;
+}
+
+.am-feature__text {
+    margin-top: 15px;
+    line-height: 24px;
+    opacity: .5;
+}
+
+/* ==================== User Feedback ==================== */
+.am-feedback {
+    display: flex;
+    justify-content: center;
+    padding: 50px 20px;
+    background: var(--light-purple);
+}
+
+.am-feedback__inner {           /* Auto layout: horizontal, gap 60, center */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 60px;
+}
+
+.am-feedback__image {
+    width: 353px;
+    height: 400px;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.am-feedback__quote {           /* Auto layout: vertical, gap 20 / 40 */
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    width: 418px;
+}
+
+.am-feedback__author {
+    margin-top: 20px;        /* 40px від тексту (20 gap + 20) */
+    font-style: normal;
+    opacity: .5;
+}
+
+/* ==================== CTA ==================== */
+.am-cta {
+    display: flex;
+    justify-content: center;
+    padding: 60px 20px;
+    background: var(--off-white);
+}
+
+.am-cta__inner {                /* Auto layout: horizontal, gap 100, center */
+    display: flex;
+    align-items: center;
+    gap: 100px;
+}
+
+.am-cta__content {              /* Auto layout: vertical, gap 40 */
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 40px;
+    width: 385px;
+}
+
+.am-cta__text {                 /* Auto layout: vertical, gap 30 */
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.am-cta__image {
+    width: 475px;
+    height: 360px;
+    object-fit: cover;
+    border-radius: var(--radius);
+}
+
+/* ==================== Footer ==================== */
+.am-footer {
+    padding: 70px 80px;
+    line-height: 24px;
+}
+
+.am-footer__inner {
+    display: flex;
+    justify-content: space-between;
+    max-width: 1119px;
+}
+
+.am-footer__left {
+    display: flex;
+    flex-direction: column;
+    gap: 75px;
+}
+
+.am-subscribe {                 /* Auto layout: vertical, gap 12 */
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.am-subscribe__row {            /* Auto layout: horizontal, gap 20 */
+    display: flex;
+    gap: 20px;
+}
+
+.am-subscribe__input {
+    width: 320px;
+    height: 54px;
+    padding: 0 20px;
+    border: 1px solid var(--input-border);
+    border-radius: var(--radius);
+    font-family: inherit;
+    font-size: 18px;
+    color: var(--text);
+}
+
+.am-subscribe__input::placeholder {
+    color: var(--text);
+}
+
+.am-subscribe__input:focus {
+    outline: 2px solid var(--blue);
+    outline-offset: -1px;
+}
+
+.am-subscribe .am-btn--blue {
+    width: 116px;
+    padding: 0;
+}
+
+.am-footer__legal {             /* Auto layout: horizontal, gap 30 */
+    display: flex;
+    gap: 30px;
+    margin-top: -42px;
+    font-weight: 600;
+}
+
+.am-footer__right {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-end;
+}
+
+.am-footer__menu {
+    display: flex;
+    gap: 60px;
+}
+
+.am-footer__menu ul {           /* Auto layout: vertical, gap 16 */
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.am-footer__menu-title {
+    font-weight: 600;
+}
+
+.am-footer a:hover {
+    color: var(--blue);
+}
+
+.am-socials {                   /* Auto layout: horizontal, gap 20 */
+    display: flex;
+    gap: 20px;
+}
+
+.am-socials a {
+    transition: transform .2s ease;
+}
+
+.am-socials a:hover {
+    transform: translateY(-3px);
+}
+
+/* ==================== Адаптивність (макет Home 360px) ==================== */
+@media (max-width: 1100px) {
+    .am-container {
+        padding: 0 40px;
+    }
+
+    .am-hero__image,
+    .am-cta__image {
+        width: 45%;
+        height: auto;
+    }
+
+    .am-logos__list {
+        width: auto;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 30px 50px;
+        padding: 20px;
+    }
+
+    .am-logos {
+        height: auto;
+        padding: 40px 0;
+    }
+
+    .am-features__list {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .am-footer {
+        padding: 50px 40px;
+    }
+}
+
+@media (max-width: 767px) {
+    .am-container {
+        padding: 0 20px;
+    }
+
+    .am-header__inner {
+        height: 80px;
+    }
+
+    .am-header__link {
+        display: none;
+    }
+
+    .am-title {
+        font-size: 50px;
+        line-height: 60px;
+    }
+
+    .am-hero__inner,
+    .am-cta__inner,
+    .am-feedback__inner {
+        flex-direction: column;
+        align-items: center;
+        gap: 40px;
+    }
+
+    .am-hero__inner {
+        padding-top: 40px;
+        padding-bottom: 40px;
+    }
+
+    .am-hero__content,
+    .am-cta__content,
+    .am-feedback__quote {
+        width: 100%;
+    }
+
+    .am-hero__image,
+    .am-cta__image {
+        width: 100%;
+    }
+
+    .am-video {
+        padding: 40px 20px;
+    }
+
+    .am-video__frame {
+        width: 100%;
+        height: 220px;
+    }
+
+    .am-features {
+        padding: 60px 20px;
+    }
+
+    .am-features__list {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .am-feedback__image {
+        width: 200px;
+        height: 230px;
+    }
+
+    .am-footer {
+        padding: 40px 20px;
+    }
+
+    .am-footer__inner,
+    .am-footer__left {
+        flex-direction: column;
+        gap: 40px;
+    }
+
+    .am-footer__legal {
+        flex-wrap: wrap;
+        gap: 10px 30px;
+        margin-top: 0;
+    }
+
+    .am-subscribe__row {
+        flex-direction: column;
+    }
+
+    .am-subscribe__input,
+    .am-subscribe .am-btn--blue {
+        width: 100%;
+    }
+
+    .am-footer__right {
+        align-items: flex-start;
+        gap: 40px;
+    }
+
+    .am-footer__menu {
+        flex-wrap: wrap;
+        gap: 30px 40px;
+    }
+}

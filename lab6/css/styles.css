@@ -1,0 +1,135 @@
+/* Лабораторна №6 — гончарна майстерня «Глина»
+   Палітра: теракота #c1633f, крем #faf3e6, графіт #2f2f33 */
+
+body {
+    font-family: Garamond, "EB Garamond", "Times New Roman", serif;
+    font-size: 18px;
+    color: #2f2f33;
+    background: #faf3e6;
+    margin: 0;
+    padding: 0;
+}
+
+.site-top {
+    text-align: center;
+    background: #c1633f;
+    color: #faf3e6;
+    padding: 12px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 6px rgba(47, 47, 51, 0.25);
+}
+
+.site-top h1 {
+    margin: 0;
+    letter-spacing: 2px;
+}
+
+section {
+    padding: 20px 40px;
+}
+
+h2 {
+    position: sticky;
+    top: 70px;
+    background: #f1e4cc;
+    color: #2f2f33;
+    padding: 10px 14px;
+    margin: 0;
+    z-index: 50;
+    border-bottom: 2px solid #c1633f;
+}
+
+/* Розділ 1: float */
+#story img {
+    float: left;
+    margin: 10px 24px 10px 0;
+    width: 220px;
+    height: 220px;
+}
+
+.para {
+    text-align: justify;
+    line-height: 1.6;
+}
+
+.stop-float {
+    clear: both;
+}
+
+/* Розділ 2: колонки */
+.columns-text {
+    column-width: 280px;
+    column-count: 3;
+    column-gap: 30px;
+    column-rule: 1px solid #d9c5a3;
+}
+
+.columns-text p {
+    margin-top: 0;
+    line-height: 1.55;
+}
+
+/* Розділ 3: кнопка */
+#open-subscribe {
+    padding: 10px 24px;
+    font-family: inherit;
+    font-size: 18px;
+    background-color: #c1633f;
+    color: #faf3e6;
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+}
+
+#open-subscribe:hover {
+    background-color: #9f4b2c;
+}
+
+/* Модальне вікно */
+#subscribe-modal.closed {
+    display: none;
+}
+
+#subscribe-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(47, 47, 51, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-box {
+    background: #faf3e6;
+    width: 50%;
+    height: 50%;
+    padding: 20px;
+    border: 3px double #c1633f;
+    text-align: center;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.3);
+}
+
+input[type="email"] {
+    padding: 10px;
+    width: 80%;
+    margin: 10px 0;
+    font-family: inherit;
+    font-size: 18px;
+    box-sizing: border-box;
+}
+
+button[type="submit"] {
+    padding: 10px 24px;
+    font-family: inherit;
+    font-size: 18px;
+    background-color: #2f2f33;
+    color: #faf3e6;
+    border: none;
+    cursor: pointer;
+}

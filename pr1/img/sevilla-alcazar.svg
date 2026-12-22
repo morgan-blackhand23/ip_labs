@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6bd60"/><stop offset="1" stop-color="#84a59d"/></linearGradient></defs>
+  <rect width="800" height="500" fill="url(#g)"/>
+  <circle cx="650" cy="100" r="50" fill="#fff" opacity=".35"/><g fill="#1b1b2f" opacity=".85"><rect x="0" y="420" width="800" height="80"/><rect x="180" y="240" width="440" height="180"/><path d="M300 420 V330 A100 100 0 0 1 500 330 V420 Z" fill="#f4c27a"/></g>
+  <text x="400" y="470" font-family="Arial, sans-serif" font-size="34" font-weight="bold" fill="#fff" text-anchor="middle">Алькасар</text>
+</svg>

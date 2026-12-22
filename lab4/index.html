@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab4 — анкета студента</title>
+</head>
+<body>
+    <header>
+        <h1>Анкета студента</h1>
+        <p>Лабораторна робота №4. Форми в HTML</p>
+    </header>
+    <main>
+        <form action="sent.php" method="post">
+
+            <fieldset>
+                <legend>Особисті дані</legend>
+                <p>
+                    <label for="fullname">ПІБ:</label>
+                    <input type="text" id="fullname" name="fullname" placeholder="Алімов Максим">
+                </p>
+                <p>
+                    <label for="email">Електронна пошта:</label>
+                    <input type="email" id="email" name="email">
+                </p>
+                <p>
+                    <label for="password">Пароль:</label>
+                    <input type="password" id="password" name="password">
+                </p>
+                <p>
+                    <label for="age">Вік:</label>
+                    <input type="number" id="age" name="age" min="14" max="99">
+                </p>
+                <p>
+                    <label for="birthday">Дата народження:</label>
+                    <input type="date" id="birthday" name="birthday">
+                </p>
+                <p>Стать:</p>
+                <p>
+                    <label><input type="radio" name="gender" value="male">Чоловік</label>
+                    <label><input type="radio" name="gender" value="female">Жінка</label>
+                    <label><input type="radio" name="gender" value="other">Інше</label>
+                </p>
+                <p>Мови, якими ви володієте:</p>
+                <p>
+                    <label><input type="checkbox" name="lang" value="en">Англійська</label>
+                    <label><input type="checkbox" name="lang" value="uk">Українська</label>
+                    <label><input type="checkbox" name="lang" value="pl">Польська</label>
+                </p>
+                <p>
+                    <label for="country">Країна:</label>
+                    <select id="country" name="country">
+                        <option value="ukraine">Україна</option>
+                        <option value="poland">Польща</option>
+                        <option value="germany">Німеччина</option>
+                    </select>
+                </p>
+            </fieldset>
+
+            <fieldset>
+                <legend>Навчання</legend>
+                <p>
+                    <label for="subjects">Улюблені предмети (можна обрати кілька):</label><br>
+                    <select id="subjects" name="subjects" multiple size="4">
+                        <option value="networks">Комп'ютерні мережі</option>
+                        <option value="electronics">Електроніка</option>
+                        <option value="math">Вища математика</option>
+                        <option value="web">Веб-технології</option>
+                    </select>
+                </p>
+                <p>
+                    <label for="interest">Рівень зацікавленості навчанням:</label>
+                    <input type="range" id="interest" name="interest" min="0" max="10" value="5">
+                </p>
+            </fieldset>
+
+            <fieldset>
+                <legend>Навички</legend>
+                <p>
+                    <label for="skills">Опишіть свої навички:</label><br>
+                    <textarea id="skills" name="skills" placeholder="Наприклад: HTML, пайка, налаштування роутерів" rows="4" cols="40"></textarea>
+                </p>
+                <p>
+                    <label for="resume">Резюме:</label>
+                    <input type="file" id="resume" name="resume">
+                </p>
+                <p>
+                    <label for="color">Улюблений колір:</label>
+                    <input type="color" id="color" name="color">
+                </p>
+                <p>
+                    <label for="time">Зручний час занять:</label>
+                    <input type="time" id="time" name="time">
+                </p>
+                <p>
+                    <input type="submit" value="Надіслати анкету">
+                </p>
+            </fieldset>
+
+        </form>
+    </main>
+</body>
+</html>

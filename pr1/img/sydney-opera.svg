@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9def9"/><stop offset="1" stop-color="#1d70a2"/></linearGradient></defs>
+  <rect width="800" height="500" fill="url(#g)"/>
+  <circle cx="120" cy="100" r="50" fill="#fff" opacity=".35"/><g fill="#1b1b2f" opacity=".85"><rect x="0" y="420" width="800" height="80"/><polygon points="250,420 330,230 400,420"/><polygon points="360,420 450,200 540,420"/><polygon points="500,420 560,280 620,420"/></g>
+  <text x="400" y="470" font-family="Arial, sans-serif" font-size="34" font-weight="bold" fill="#fff" text-anchor="middle">Оперний театр</text>
+</svg>

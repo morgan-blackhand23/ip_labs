@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Підписка | Дорожній зошит</title>
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Підписка на оновлення <span role="img" aria-label="поштова скринька">📬</span></h1>
+        <p>Хочете першими дізнаватися про нові міста й маршрути? Залиште пошту — і я надішлю вам наступний випуск.</p>
+    </header>
+    <nav>
+        <ul>
+            <li><a href="index.html">Головна</a></li>
+            <li><a href="sevilla.html">Севілья</a></li>
+            <li><a href="sydney.html">Сідней</a></li>
+            <li><a href="montreal.html">Монреаль</a></li>
+            <li><a href="gallery.html">Галерея</a></li>
+            <li><a href="contact.html">Контакти</a></li>
+            <li><a href="subscribe.html">Підписка</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section>
+            <h2>Форма підписки</h2>
+            <form action="#" method="post">
+                <label for="subscribe-email">Ваш email:</label>
+                <input type="email" id="subscribe-email" name="email" placeholder="you@example.com" required>
+
+                <p>
+                    <input type="checkbox" id="consent" name="consent" required>
+                    <label for="consent" class="inline-label">Я погоджуюся отримувати розсилку блогу</label>
+                </p>
+
+                <button type="submit">Підписатися</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <nav aria-label="Корисні посилання">
+            <ul>
+                <li><a href="#">Про нас</a></li>
+                <li><a href="#">Політика конфіденційності</a></li>
+                <li><a href="#">Умови використання</a></li>
+            </ul>
+        </nav>
+        <div class="social-media">
+            <a href="#" title="Facebook"><img src="img/facebook.svg" alt="Facebook" width="32" height="32"></a>
+            <a href="#" title="Twitter"><img src="img/twitter.svg" alt="Twitter" width="32" height="32"></a>
+            <a href="#" title="Instagram"><img src="img/instagram.svg" alt="Instagram" width="32" height="32"></a>
+        </div>
+        <div class="contact-info">
+            <p>Email: <a href="mailto:hello@dorozhniy-zoshyt.example">hello@dorozhniy-zoshyt.example</a> · <a href="contact.html">Сторінка контактів</a></p>
+        </div>
+        <p>&copy; 2026 Дорожній зошит — блог Максима Алімова. Усі права захищено.</p>
+    </footer>
+</body>
+</html>
